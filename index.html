@@ -806,6 +806,7 @@ function openMenu(){
    + '<h3>القائمة</h3>'
    + '<button class="item" id="mExport">نزّل نسخة مشفرة <span class="mono">BACKUP</span></button>'
    + '<button class="item" id="mImport">استرجع من نسخة <span class="mono">RESTORE</span></button>'
+   + '<button class="item" id="mResetPin">صفّر كود العرض <span class="mono">RESET</span></button>'
    + '<button class="item" id="mAbout">عن التطبيق <span class="mono">INFO</span></button>'
    + '<div class="row"><button class="btn ghost" id="mClose">قفل</button></div>'
    + '</div></div>';
@@ -814,6 +815,7 @@ function openMenu(){
   $('#mExport').onclick = ()=>{ closeMenu(); exportVault(); };
   $('#mImport').onclick = ()=>{ closeMenu(); importVault(); };
   $('#mAbout').onclick = ()=>{ closeMenu(); about(); };
+  $('#mResetPin').onclick = async ()=>{ await idbDel('meta','showpin'); closeMenu(); toast('اتصفّر — هتختار كود جديد لما تفتح ذكريات'); };
 }
 async function exportVault(){
   await flush();
